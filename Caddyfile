@@ -93,7 +93,7 @@ route {
 	respond @denied_system 403
 	respond @denied_user_scripts 403
 	respond @denied_root_files 403
-    respond @denied_markdown_files 403
+	respond @denied_markdown_files 403
 	respond @denied_dotfiles 403
 
 	# global rewrite should come last.
