@@ -35,6 +35,12 @@ Container path             | Mount usage
 
 If you are running a development build, there are some [other development-specific mount points](docs/DEVELOPMENT.md#additional-mount-points) you'll want to make.
 
+#### Named volumes for Caddy2
+
+Caddy2 docs strongly (but vaguely) [recommend using named volumes](https://caddyserver.com/docs/running#setup) to "persist important information". OK!
+
+The [example docker-compose](#example-docker-compose) file below and the Caddy2 source docs show how to comply with that strong suggestion.
+
 #### Runtime environment variables
 
 There is a selection of [environment variables](https://docs.docker.com/get-started/docker-concepts/running-containers/overriding-container-defaults/#setting-environment-variables) you can pass to a Cadaver container when you start it which affect its behaviour:
@@ -87,6 +93,15 @@ services:
               source: /etc/localtime
               target: /etc/localtime
               read_only: true
+
+            # Remove or comment these out (and the top level volumes declarations below) if you're NOT USING using Caddy2
+            - type: volume
+              source: caddy_data
+              target: /data
+            - type: volume
+              source: caddy_config
+              target: /config
+
         environment:
             - ACME_AGREE=true
             # - GRAV_SCHEDULER=true # defaults to false currently
@@ -102,6 +117,11 @@ services:
             # **  find . -type d -xdev ! -path "*/.git" ! -path "*/.git/*" -print0
 
             # - GRAV_MULTISITE=dir # yet to be implemented
+
+# Remove or comment these out (and the grav service volume items above) if you're NOT USING Caddy2
+volumes:
+    caddy_data:
+    caddy_config:
 ```
 
 This serves the site at http://127.0.0.1:666. The first test I usually perform is `curl -I 127.0.0.1:666` and look for `200 OK`.

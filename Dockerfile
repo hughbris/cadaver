@@ -10,6 +10,11 @@ ARG php_ini=production
 ARG extra_php_extensions=yaml
 ARG network_clone_hack=42
 
+# NB: ENV vars for Caddy2, should have no effect on Caddy1 builds
+# CHECKME: is there a case for declaring these as build ARGs??
+ENV XDG_DATA_HOME=/data
+ENV XDG_CONFIG_HOME=/config
+
 # redeclare in new scope ..
 ARG base_image
 
