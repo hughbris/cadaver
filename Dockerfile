@@ -5,7 +5,13 @@ FROM $base_image
 # credit for important parts of this to https://gist.github.com/Baldinof/8af17f09c7a57aa468e1b6c66d4272a3
 
 ARG Grav_tag=master
-ARG composer_args='--no-dev --optimize-autoloader'
+
+# TODO: deprecate composer_args which never parsed/escaped properly ..
+ARG \
+  composer_args \
+  composer_install_options \
+  grav_install_options
+
 ARG php_ini=production
 ARG extra_php_extensions=yaml
 ARG network_clone_hack=42
@@ -85,8 +91,35 @@ RUN <<EOT
   fi
 EOT
 
-RUN bin/grav install
-RUN composer install $composer_args
+RUN <<EOT
+
+  ConvertOptions() {
+    local inopts="$1"
+    local outopt
+
+    for opt in $(echo $inopts | tr "," " "); do
+      if [[ ${#opt} -eq 1 ]]; then
+        prefix="-"
+      else
+        prefix="--"
+      fi
+      outopt="${outopt} ${prefix}${opt}"
+    done
+    echo $outopt
+  }
+
+  GRAV_INSTALL_OPTIONS="$(ConvertOptions ${grav_install_options})"
+
+  # TODO: deprecate composer_args
+  COMPOSER_INSTALL_OPTIONS=$composer_args
+  COMPOSER_INSTALL_OPTIONS="${COMPOSER_INSTALL_OPTIONS} $(ConvertOptions ${composer_install_options})"
+
+  bin/grav install ${GRAV_INSTALL_OPTIONS}
+
+  if [[ -n "${COMPOSER_INSTALL_OPTIONS}" ]]; then
+    composer install ${COMPOSER_INSTALL_OPTIONS}
+  fi
+EOT
 
 USER root
 
