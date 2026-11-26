@@ -26,18 +26,20 @@ $ docker build --no-cache --pull -t local/my-organic-cadaver .
 
 > If you are building a custom image for a development environment, be sure to check out the [recommended development environment settings](DEVELOPMENT.md).
 
-| Option                 | Default       | Function |
-:----------------------- | :------------ | :---------
-| `php_ver`              | _8.5_         | [PHP version](#php-version) |
-| `alpine_ver`           | (empty)       | [Alpine version](#alpine-version) |
-| `base_image`           | _php:`php_ver`-fpm-alpine_ | [PHP base image](#php-base-image) |
-| `Grav_tag`             | _master_      | [Grav release or branch](#grav-release-or-branch) |
-| `composer_args`        | _--no-dev -o_ | [Composer arguments](#composer-arguments) |
-| `php_ini`              | _production_  | [php.ini preset profile](#phpini-preset-profile) |
-| `extra_php_extensions` | _yaml_        | [additional PHP modules to install](#additional-php-modules) |
-| `network_clone_hack`   | _42_  ("on")  | [apply a git clone network workaround](#toggle-git-clone-network-build-error-kludge) |
-| `PUID`                 | _1000_        | non-root [user account (www-user) id](#unprivileged-user-and-group-ids) (`uid`) |
-| `PGID`                 | _1000_        | non-root [user group (www-user) id](#unprivileged-user-and-group-ids) (`gid`) |
+| Option                     | Default       | Function
+:--------------------------- | :------------ | :---------
+| `php_ver`                  | _8.5_         | [PHP version](#php-version)
+| `alpine_ver`               | (empty)       | [Alpine version](#alpine-version)
+| `base_image`               | _php:`php_ver`-fpm-alpine_ | [PHP base image](#php-base-image)
+| `Grav_tag`                 | _master_      | [Grav release or branch](#grav-release-or-branch)
+| `composer_args` **(DEPRECATED)** | (empty) | [Composer arguments](#composer-arguments-deprecated)
+| `composer_install_options` | (empty)       | [Composer install options](#composer-install-options)
+| `grav_install_options`     | (empty)       | [Grav install options](#grav-install-options)
+| `php_ini`                  | _production_  | [php.ini preset profile](#phpini-preset-profile)
+| `extra_php_extensions`     | _yaml_        | [additional PHP modules to install](#additional-php-modules)
+| `network_clone_hack`       | _42_  ("on")  | [apply a git clone network workaround](#toggle-git-clone-network-build-error-kludge)
+| `PUID`                     | _1000_        | non-root [user account (www-user) id](#unprivileged-user-and-group-ids) (`uid`)
+| `PGID`                     | _1000_        | non-root [user group (www-user) id](#unprivileged-user-and-group-ids) (`gid`)
 
 ### PHP version
 
@@ -81,28 +83,56 @@ $ docker build --build-arg Grav_tag=1.7.46 -t local/my-niche-cadaver:grav1.7.46 
 
 The default is _master_, which is the branch of the latest official Grav release.
 
-### Composer arguments
+### Composer arguments (DEPRECATED)
+
+> [!WARNING] This was found to be unreliable (parsing) and will soon be replaced by `composer_install_options` and `grav_install_options`, which you can use now. For the time being, Cadaver custom builds will use continue to support this option in parallel with the newer, better, safer methods.
 
 A major stage of Grav's installation runs PHP composer. You can pass custom composer flags (arguments) using the `composer_args` docker build parameter.
 
-By default `composer_args` is _--no-dev --optimize-autoloader_, which is suited for productions systems. Therefore the default composer command run by the build script is:
+> [!IMPORTANT] Since 2a73170, `composer_args` defaults to an empty string, but the replacement build options will result in the same options being passed to `composer` if you don't set them.
+
+~~By default `composer_args` is _--no-dev --optimize-autoloader_, which is suited for productions systems. Therefore the default composer command run by the build script is:~~
+
+~~`composer install --no-dev --optimize-autoloader`~~
+
+~~(_--optimize-autoloader_ has the shorthand form _-o_)~~
+
+~~If you just want the _require-dev_ packages (which the default _--no-dev_ flag disables) because you are making an image for a development server, and don't need _--optimize-autoloader_, you'll either need to set the `composer_args` flag blank:~~
+
+~~`$ docker build --build-arg composer_args= -t local/my-custom-cadaver:dev .`~~
+
+~~… or pass the redundant _--dev_ value if you're not into the whole brevity thing:~~
+
+~~`$ docker build --build-arg composer_args=--dev -t local/my-custom-cadaver:dev .~~
+
+### Composer install options
+
+> [!INFO] This replaces the deprecated [`composer_args`](#composer-arguments-deprecated). **It uses a new delimited syntax** and its default value has the same effect on the image you build. See also the new [`grav_install_options`](#grav-install-options).
+
+By default, Grav's installer invokes Composer to build its `vendor` directory with the options `--no-dev -o`. Using this build argument, you can pass custom composer options to your Grav build. They will only run after Grav's installer and won't run at all if you don't set `composer_install_options`, whose default is empty. In most cases for production and staging builds, this is all you want.
+
+> [!NOTE] If you only want to add development composer dependencies, Grav's installer now has a shorthand option which will do this for you without needing to invoke `composer` a second time using `composer_install_options` ([since 2.2.34](https://github.com/getgrav/grav/blob/develop/CHANGELOG.md#v2234)). See [`grav_install_options`](#grav-install-options).
+
+Specify this build argument as a string of (short or long) [composer options](https://getcomposer.org/doc/03-cli.md#install--i) _separated by commas_.
+
+Here's a long example:
 
 ```sh
-composer install --no-dev --optimize-autoloader
+$ docker build --build-arg composer_install_options="strict-psr-autoloader,o,profile,audit,audit-format=summary" local/my-custom-cadaver:dev .
 ```
 
-(_--optimize-autoloader_ has the shorthand form _-o_)
+Note that this will implicitly install development libraries, as `--dev` is a default composer. You'd need to add `no-dev` to that delimited list if you don't want them.
 
-If you just want the _require-dev_ packages (which the default _--no-dev_ flag disables) because you are making an image for a development server, and don't need _--optimize-autoloader_, you'll either need to set the `composer_args` flag blank:
+### Grav install options
+
+Grav's installer comes with a few options you might want to pass, and you can do so with this build argument. In most cases for production and staging builds, the default Grav installer options will be all you need. This argument is empty by default.
+
+> [!TIP] The option you're most likely to find useful is `dev`, which is available for [Grav versions 2.2.34 and higher](https://github.com/getgrav/grav/blob/develop/CHANGELOG.md#v2234). This is a new `grav install` shorthand which removes `--no-dev` from Grav's `composer install` step. Use it to include development libraries so that you can **build standard development image versions**.
+
+Specify this build argument as a string of (short or long) [Grav install options](https://learn.getgrav.org/2/basics/installation#:~:text=bin%2Fgrav%20install) _separated by commas_.
 
 ```sh
-$ docker build --build-arg composer_args= -t local/my-custom-cadaver:dev .
-```
-
-… or pass the redundant _--dev_ value if you're not into the whole brevity thing:
-
-```sh
-$ docker build --build-arg composer_args=--dev -t local/my-custom-cadaver:dev .
+$ docker build --build-arg grav_install_options="dev,q" local/my-slick-cadaver:dev .
 ```
 
 ### `php.ini` preset profile
