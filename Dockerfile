@@ -48,7 +48,19 @@ ADD  --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/rele
 COPY --from=ghcr.io/composer/docker:2-bin /composer /usr/bin/composer
 COPY --from=wizbii/caddy /caddy /usr/local/bin/caddy
 
-RUN install-php-extensions gd bcmath intl opcache zip sockets exif
+# Required extensions probably installed depending on base image
+RUN install-php-extensions curl ctype dom json libxml mbstring openssl session simplexml
+# Recommended extensions probably installed depending on base image
+RUN install-php-extensions fileinfo pdo_sqlite
+
+# Required extensions probably not installed depending on base image
+RUN install-php-extensions gd zip
+# Recommended extensions probably not installed depending on base image
+RUN install-php-extensions intl exif
+
+# Optional extensions, can be provided using extra_php_extensions build ARG
+# apcu, opcache (probably installed), yaml, xdebug
+# see https://learn.getgrav.org/2/basics/requirements#optional-modules
 
 # install extra PHP modules provided in $extra_php_extensions
 RUN install-php-extensions $(echo $extra_php_extensions | tr "," " ")
