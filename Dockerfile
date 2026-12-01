@@ -39,6 +39,8 @@ ARG PGID="1000"
 # FIXME: hmm, do I need this?
 ENV ACME_AGREE="false"
 
+ENV COMPOSER_CACHE_DIR=/tmp/composer-cache
+
 RUN --mount=type=cache,target=/var/cache/apk \
     ln -s /var/cache/apk /etc/apk/cache && \
     apk add --update-cache tzdata autoconf openssl-dev g++ make pcre-dev icu-dev git && \
@@ -101,7 +103,7 @@ RUN <<EOT
   fi
 EOT
 
-RUN <<EOT
+RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   ConvertOptions() {
     local inopts="$1"
