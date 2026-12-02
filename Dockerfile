@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 ARG php_ver=8.5
 ARG alpine_ver=
 ARG base_image=php:${base_image:-${php_ver}-fpm-alpine${alpine_ver}}
@@ -43,10 +44,13 @@ ARG PGID="1000"
 # FIXME: hmm, do I need this?
 ENV ACME_AGREE="false"
 
-RUN apk update && \
-    apk add --no-cache tzdata autoconf openssl-dev g++ make pcre-dev icu-dev git && \
+ENV COMPOSER_CACHE_DIR=/tmp/composer-cache
+
+RUN --mount=type=cache,target=/var/cache/apk \
+    ln -s /var/cache/apk /etc/apk/cache && \
+    apk add --update-cache tzdata autoconf openssl-dev g++ make pcre-dev icu-dev git && \
     if [[ $network_clone_hack -ne 0 ]]; then \
-      apk add yq; \
+      apk add --update-cache yq; \
     fi
 
 ADD  --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
@@ -104,7 +108,7 @@ RUN <<EOT
   fi
 EOT
 
-RUN <<EOT
+RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   ConvertOptions() {
     local inopts="$1"
