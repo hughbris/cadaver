@@ -144,6 +144,8 @@ EXPOSE 80 443 2015
 COPY Caddyfile /etc/
 COPY extras /tmp/extras
 COPY scripts /grav/
+RUN rmdir /var/www/html && \
+    ln -s grav /var/www/html
 
 RUN caddy -validate
 
