@@ -122,13 +122,12 @@ RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   GRAV_INSTALL_OPTIONS="$(ConvertOptions ${grav_install_options})"
 
-  # TODO: deprecate composer_args
-  COMPOSER_INSTALL_OPTIONS=$composer_args
-  COMPOSER_INSTALL_OPTIONS="${COMPOSER_INSTALL_OPTIONS} $(ConvertOptions ${composer_install_options})"
-
   bin/grav install ${GRAV_INSTALL_OPTIONS}
 
-  if [[ -n "${COMPOSER_INSTALL_OPTIONS}" ]]; then
+  # TODO: deprecate composer_args
+  if [[ -n "${composer_args}${composer_install_options}" ]]; then
+    COMPOSER_INSTALL_OPTIONS="${composer_args} $(ConvertOptions ${composer_install_options})"
+    echo Running composer again with passed build args: \`composer install ${COMPOSER_INSTALL_OPTIONS}\`
     composer install ${COMPOSER_INSTALL_OPTIONS}
   fi
 EOT
