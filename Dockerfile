@@ -5,7 +5,7 @@ ARG base_image=php:${base_image:-${php_ver}-fpm-alpine${alpine_ver}}
 FROM $base_image
 # credit for important parts of this to https://gist.github.com/Baldinof/8af17f09c7a57aa468e1b6c66d4272a3
 
-ARG Grav_tag=master
+ARG Grav_tag=main
 
 # TODO: deprecate composer_args which never parsed/escaped properly ..
 ARG \

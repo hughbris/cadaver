@@ -31,7 +31,7 @@ $ docker build --no-cache --pull -t local/my-organic-cadaver .
 | `php_ver`                  | _8.5_         | [PHP version](#php-version)
 | `alpine_ver`               | (empty)       | [Alpine version](#alpine-version)
 | `base_image`               | _php:`php_ver`-fpm-alpine_ | [PHP base image](#php-base-image)
-| `Grav_tag`                 | _master_      | [Grav release or branch](#grav-release-or-branch)
+| `Grav_tag`                 | _main_        | [Grav release or branch](#grav-release-or-branch)
 | `composer_args` **(DEPRECATED)** | (empty) | [Composer arguments](#composer-arguments-deprecated)
 | `composer_install_options` | (empty)       | [Composer install options](#composer-install-options)
 | `grav_install_options`     | (empty)       | [Grav install options](#grav-install-options)
@@ -81,7 +81,7 @@ Let's say you want to try out a new beta or revert to a specific Grav version. P
 $ docker build --build-arg Grav_tag=1.7.46 -t local/my-niche-cadaver:grav1.7.46 .
 ```
 
-The default is _master_, which is the branch of the latest official Grav release.
+The default is _main_, which is the branch of the latest official Grav release.
 
 ### Composer arguments (DEPRECATED)
 
