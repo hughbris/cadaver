@@ -5,7 +5,7 @@ ARG base_image=php:${base_image:-${php_ver}-fpm-alpine${alpine_ver}}
 FROM $base_image
 # credit for important parts of this to https://gist.github.com/Baldinof/8af17f09c7a57aa468e1b6c66d4272a3
 
-ARG Grav_tag=master
+ARG Grav_tag=main
 
 # TODO: deprecate composer_args which never parsed/escaped properly ..
 ARG \
@@ -127,13 +127,12 @@ RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   GRAV_INSTALL_OPTIONS="$(ConvertOptions ${grav_install_options})"
 
-  # TODO: deprecate composer_args
-  COMPOSER_INSTALL_OPTIONS=$composer_args
-  COMPOSER_INSTALL_OPTIONS="${COMPOSER_INSTALL_OPTIONS} $(ConvertOptions ${composer_install_options})"
-
   bin/grav install ${GRAV_INSTALL_OPTIONS}
 
-  if [[ -n "${COMPOSER_INSTALL_OPTIONS}" ]]; then
+  # TODO: deprecate composer_args
+  if [[ -n "${composer_args}${composer_install_options}" ]]; then
+    COMPOSER_INSTALL_OPTIONS="${composer_args} $(ConvertOptions ${composer_install_options})"
+    echo Running composer again with passed build args: \`composer install ${COMPOSER_INSTALL_OPTIONS}\`
     composer install ${COMPOSER_INSTALL_OPTIONS}
   fi
 EOT
@@ -149,6 +148,8 @@ EXPOSE 80 443 2015
 COPY Caddyfile /etc/
 COPY extras /tmp/extras
 COPY scripts /grav/
+RUN rmdir /var/www/html && \
+    ln -s grav /var/www/html
 
 RUN caddy validate --config /etc/Caddyfile
 

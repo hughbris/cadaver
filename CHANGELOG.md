@@ -1,3 +1,21 @@
+# v0.2.18
+## 2026-12-08
+
+1. [](#new)
+    * add `grav_install_options` to pass options to the Grav installer script following [getgrav/grav@4917623](https://github.com/getgrav/grav/commit/491762339c32b2c653358067b946ce19861c4b70) (01b1ac2)
+    * support for comma-delimited serialisation of `extra_php_extensions` build argument for easier command line usage (406aea6)
+
+1. [](#improved)
+    * pin major Composer version to 2.x (e8d1512)
+    * update and group default PHP extensions (d33bb1a)
+    * potentially improve some build times by using cache mounts for apk built step (cd55319) and grav/composer installs (96a0d2b)
+    * clean up confusing remnant `/var/www/html` directory and make it a symlink to `grav` (2cd3008)
+    * update `Grav_tag` build argument default to `main`, from now-removed `master` branch (1f2ced9)
+
+1. [](#bugfix)
+    * restore correct install sequence following [clarification discussion](https://github.com/getgrav/grav/issues/4422), effectively reverting 8981643 (61a8a01)
+    * deprecate impractical `composer_args`, replace with more robust comma-delimited `composer_install_options` (01b1ac2)
+
 # v0.2.17
 ## 2026-11-17
 
