@@ -49,7 +49,6 @@ RUN --mount=type=cache,target=/var/cache/apk \
     fi
 
 ADD  --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
-COPY --from=ghcr.io/composer/docker:2-bin /composer /usr/bin/composer
 COPY --from=wizbii/caddy /caddy /usr/local/bin/caddy
 
 # Required extensions probably installed depending on base image
@@ -128,7 +127,7 @@ RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
   if [[ -n "${composer_args}${composer_install_options}" ]]; then
     COMPOSER_INSTALL_OPTIONS="${composer_args} $(ConvertOptions ${composer_install_options})"
     echo Running composer again with passed build args: \`composer install ${COMPOSER_INSTALL_OPTIONS}\`
-    composer install ${COMPOSER_INSTALL_OPTIONS}
+    bin/composer.phar install ${COMPOSER_INSTALL_OPTIONS}
   fi
 EOT
 
@@ -149,4 +148,6 @@ RUN rmdir /var/www/html && \
 RUN caddy -validate
 
 WORKDIR /var/www/grav
+RUN ln -s /var/www/grav/bin/composer.phar /usr/bin/composer
+
 ENTRYPOINT ["/bin/sh", "/grav/init.sh"]
