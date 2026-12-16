@@ -38,7 +38,8 @@ Specify `LOG_VERSIONS` as _either_ a recognisd scalar string value or a sequence
 
 Value                | Meaning
 -------------------- | ---------------
-all _(default)_      | Show versions of all supported members of the stack in the startup logs
+core _(default)_     | Show versions of core members of the stack (Grav, PHP, Caddy) in startup logs
+all                  | Show versions of all supported members of the stack in the startup logs
 none _(\*)_          | Don't show any version information in the startup logs
 
   _(\* or any simple string that isn't a supported component listed below)_
@@ -56,6 +57,7 @@ Example:
 🛈 🛈 🛈 Running Grav core 2.2.45 🛈 🛈 🛈
 🛈 🛈 🛈 PHP version 8.5.13 🛈 🛈 🛈
 🛈 🛈 🛈 Caddy v1.0.0 🛈 🛈 🛈
+🛈 🛈 🛈 Composer version 2.8.12 🛈 🛈 🛈
 ```
 
 #### Supported stack list members
@@ -64,6 +66,7 @@ List these in the order you want to see them in the logs, **separated by commas*
 
 * **_grav_**: Show the Grav core verion
 * **_php_**: Show the PHP version running
+* **_composer_**: Show Composer's version
 * **_caddy_**: Show Caddy webserver's version
 
 Example:

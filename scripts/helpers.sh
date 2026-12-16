@@ -76,12 +76,16 @@ LogDebug() {
 LogVersions() {
 
   local opts; local ver
-  local supported="grav,php,caddy"
+
+  local core="grav,php,caddy"
+  local supported="${core},composer"
   local requested="$1"
 
   if [[ "$requested" ]]; then
 
-    if [[ "$requested" = "all" ]]; then
+    if [[ "$requested" = "core" ]]; then
+      requested="$core"
+    elif [[ "$requested" = "all" ]]; then
       requested="$supported"
     fi
 
@@ -104,6 +108,11 @@ LogVersions() {
       if [[ "$opt" = "caddy" ]]; then
         ver=`caddy -version` && \
           LogInfo "${ver%% (*)}"
+      fi
+
+      if [[ "$opt" = "composer" ]]; then
+        ver="`composer -V 2>/dev/null | awk '{print $3}'`" && \
+          LogInfo "Composer version ${ver}"
       fi
 
     done

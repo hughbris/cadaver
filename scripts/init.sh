@@ -7,7 +7,7 @@ export LOG_LEVEL=${LOG_LEVEL:-8}
 ULIMIT_DEFAULT=8192
 export FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-$ULIMIT_DEFAULT}
 
-export LOG_VERSIONS=${LOG_VERSIONS:-all}
+export LOG_VERSIONS=${LOG_VERSIONS:-core}
 
 source /grav/helpers.sh
 source /grav/setup.sh
