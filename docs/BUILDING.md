@@ -78,7 +78,7 @@ $ docker build --build-arg base_image=php:7.4-fpm-bullseye -t local/my-special-c
 Let's say you want to try out a new beta or revert to a specific Grav version. Pass in the `Grav_tag` argument when you build the image, e.g.:
 
 ```sh
-$ docker build --build-arg Grav_tag=1.7.46 -t local/my-niche-cadaver:grav1.7.46 .
+$ docker build --build-arg Grav_tag=2.2.45 -t local/my-niche-cadaver:grav2.2.45 .
 ```
 
 The default is _main_, which (since December 2026) is the branch of the latest official Grav release.
