@@ -3,12 +3,14 @@
 export GRAV_ROOT=/var/www/grav
 export GRAV_TEMP=/var/www/grav-src
 
-source /grav/helpers.sh
-source /grav/setup.sh
-
 export LOG_LEVEL=${LOG_LEVEL:-8}
 ULIMIT_DEFAULT=8192
 export FILE_SIZE_LIMIT=${FILE_SIZE_LIMIT:-$ULIMIT_DEFAULT}
+
+export LOG_VERSIONS=${LOG_VERSIONS:-core}
+
+source /grav/helpers.sh
+source /grav/setup.sh
 
 LogSplash
 
@@ -44,6 +46,8 @@ if [[ $FILE_SIZE_LIMIT -eq $ULIMIT_DEFAULT ]]; then
     LogInfo "This is the default file size limit, tweak it with \$FILE_SIZE_LIMIT"
 fi
 ulimit -n $FILE_SIZE_LIMIT
+
+LogVersions "${LOG_VERSIONS}"
 
 LogSuccess "Init steps completed"
 LogAction "Starting FPM and then caddy 2"

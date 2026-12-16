@@ -28,6 +28,61 @@ Success          | 6
 Info _(default)_ | 8
 Debug messages   | 10
 
+### `LOG_VERSIONS`
+
+When the container starts, it will show useful information in its logs, including versions of software and services in the stack. `LOG_VERSIONS` allows you to specify which of these you want to see in the logs. By default, it shows all versions supported. There's probably very little reason to change this setting.
+
+Specify `LOG_VERSIONS` as _either_ a recognisd scalar string value or a sequence of comma-delimited stack members.
+
+#### Recognised scalar values
+
+Value                | Meaning
+-------------------- | ---------------
+core _(default)_     | Show versions of core members of the stack (Grav, PHP, Caddy) in startup logs
+all                  | Show versions of all supported members of the stack in the startup logs
+none _(\*)_          | Don't show any version information in the startup logs
+
+  _(\* or any simple string that isn't a supported component listed below)_
+
+Example:
+
+```yaml
+        environment:
+            LOG_VERSIONS: all
+```
+
+… shows in logs as:
+
+```
+🛈 🛈 🛈 Running Grav core 2.2.45 🛈 🛈 🛈
+🛈 🛈 🛈 PHP version 8.5.13 🛈 🛈 🛈
+🛈 🛈 🛈 Caddy webserver v2.11.9 🛈 🛈 🛈
+🛈 🛈 🛈 Composer version 2.8.12 🛈 🛈 🛈
+```
+
+#### Supported stack list members
+
+List these in the order you want to see them in the logs, **separated by commas**.
+
+* **_grav_**: Show the Grav core verion
+* **_php_**: Show the PHP version running
+* **_composer_**: Show Composer's version
+* **_caddy_**: Show Caddy webserver's version
+
+Example:
+
+```yaml
+        environment:
+            LOG_VERSIONS: php,grav
+```
+
+… shows in logs as:
+
+```
+🛈 🛈 🛈 PHP version 8.5.13 🛈 🛈 🛈
+🛈 🛈 🛈 Running Grav core 2.2.45 🛈 🛈 🛈
+```
+
 ### `ROBOTS_DISALLOW`
 
 Grav websites, including those created using Cadaver, serve a default [`robots.txt`](https://en.wikipedia.org/wiki/Robots_exclusion_standard) file at _/robots.txt_. The `ROBOTS_DISALLOW` variable allows you to serve some rudimentary preset variations of _/robots.txt_.

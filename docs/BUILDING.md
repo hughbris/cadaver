@@ -78,14 +78,18 @@ $ docker build --build-arg base_image=php:7.4-fpm-bullseye -t local/my-special-c
 Let's say you want to try out a new beta or revert to a specific Grav version. Pass in the `Grav_tag` argument when you build the image, e.g.:
 
 ```sh
-$ docker build --build-arg Grav_tag=1.7.46 -t local/my-niche-cadaver:grav1.7.46 .
+$ docker build --build-arg Grav_tag=2.2.45 -t local/my-niche-cadaver:grav2.2.45 .
 ```
 
-The default is _main_, which is the branch of the latest official Grav release.
+The default is _main_, which (since December 2026) is the branch of the latest official Grav release.
+
+> [!WARNING] From December 2026, you **can't build legacy Grav version images before and including Grav `1.7.53.12`_(\*)_ and Grav `2.2.40` using `Grav_tag`**. That's because Grav's plugin and theme dependencies switched their default branches from `master` to `main` after those releases. In older releases, Grav's dependencies file references deleted `master` branches and is not pinned to release versions.
+
+> _(\* As of 2026-12-16, there is no official `1.7x` release after `1.7.53.12`, so you won't actually be able to build any `1.7x` release-based images. Set `Grav_tag` to `1.7` (a branch) if you need to do that in the interim.)_
 
 ### Composer arguments (DEPRECATED)
 
-> [!WARNING] This was found to be unreliable (parsing) and will soon be replaced by `composer_install_options` and `grav_install_options`, which you can use now. For the time being, Cadaver custom builds will use continue to support this option in parallel with the newer, better, safer methods.
+> [!IMPORTANT] This was found to be unreliable (parsing) and will soon be replaced by `composer_install_options` and `grav_install_options`, which you can use now. For the time being, Cadaver custom builds will use continue to support this option in parallel with the newer, better, safer methods.
 
 A major stage of Grav's installation runs PHP composer. You can pass custom composer flags (arguments) using the `composer_args` docker build parameter.
 

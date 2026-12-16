@@ -72,3 +72,51 @@ LogAction() {
 LogDebug() {
   Log "$1" 10 "$WhiteBoldText" $EmojiDebug
 }
+
+LogVersions() {
+
+  local opts; local ver
+
+  local core="grav,php,caddy"
+  local supported="${core},composer"
+  local requested="$1"
+
+  if [[ "$requested" ]]; then
+
+    if [[ "$requested" = "core" ]]; then
+      requested="$core"
+    elif [[ "$requested" = "all" ]]; then
+      requested="$supported"
+    fi
+
+    opts=$(echo "$requested" | tr "," " ")
+
+    for opt in $opts; do
+
+      case $opt in
+        grav)
+          ver="`bin/grav --version-only 2>/dev/null`"
+          if [[ -z "$ver" ]]; then # for the benefit of 1.7x versions that don't support --version-only
+            ver="`bin/grav -V 2>/dev/null | awk '{print $NF}'`"
+          fi
+          LogInfo "Running Grav core ${ver}"
+          ;;
+
+        php)
+          LogInfo "PHP version ${PHP_VERSION}"
+          ;;
+
+        caddy)
+          ver="`caddy version | awk '{print $1}'`" && \
+            LogInfo "Caddy webserver ${ver}"
+          ;;
+
+        composer)
+          ver="`composer -V 2>/dev/null | awk '{print $3}'`" && \
+            LogInfo "Composer version ${ver}"
+          ;;
+      esac
+
+    done
+  fi
+}

@@ -48,6 +48,7 @@ There is a selection of [environment variables](https://docs.docker.com/get-star
 Variable           | Default    | Description
 -----------------: | :--------------- | :---------------
 [`LOG_LEVEL`](docs/ENVIRONMENT.md#log_level)             | 8       | Set how verbosely the startup script outputs log messages
+[`LOG_VERSIONS`](docs/ENVIRONMENT.md#log_versions)       | core    | Specify which versions in the stack to show in startup logs
 [`ROBOTS_DISALLOW`](docs/ENVIRONMENT.md#robots_disallow) | _false_ | Control which indexing bots your container's website encourages
 [`GRAV_SCHEDULER`](docs/ENVIRONMENT.md#grav_scheduler)   | _false_ | Toggle your container's built-in scheduling process
 [`FILE_SIZE_LIMIT`](docs/ENVIRONMENT.md#file_size_limit) | 8192    | Change the container's file descriptor limit (`ulimit`)
@@ -107,6 +108,7 @@ services:
             # - GRAV_SCHEDULER=true # defaults to false currently
             # - ROBOTS_DISALLOW=true
             # - LOG_LEVEL=10
+            # - LOG_VERSIONS=all
             # - FILE_SIZE_LIMIT=8192
 
             # ** PERMISSIONS_* variables all default to empty string **
