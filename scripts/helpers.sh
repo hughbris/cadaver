@@ -93,27 +93,29 @@ LogVersions() {
 
     for opt in $opts; do
 
-      if [[ "$opt" = "grav" ]]; then
-        ver="`bin/grav --version-only 2>/dev/null`"
-        if [[ -z "$ver" ]]; then # for the benefit of 1.7x versions that don't support --version-only
-          ver="`bin/grav -V 2>/dev/null | awk '{print $NF}'`"
-        fi
-        LogInfo "Running Grav core ${ver}"
-      fi
+      case $opt in
+        grav)
+          ver="`bin/grav --version-only 2>/dev/null`"
+          if [[ -z "$ver" ]]; then # for the benefit of 1.7x versions that don't support --version-only
+            ver="`bin/grav -V 2>/dev/null | awk '{print $NF}'`"
+          fi
+          LogInfo "Running Grav core ${ver}"
+          ;;
 
-      if [[ "$opt" = "php" ]]; then
-        LogInfo "PHP version ${PHP_VERSION}"
-      fi
+        php)
+          LogInfo "PHP version ${PHP_VERSION}"
+          ;;
 
-      if [[ "$opt" = "caddy" ]]; then
-        ver=`caddy -version` && \
-          LogInfo "${ver%% (*)}"
-      fi
+        caddy)
+          ver="`caddy -version`" && \
+            LogInfo "${ver%% (*)}"
+          ;;
 
-      if [[ "$opt" = "composer" ]]; then
-        ver="`composer -V 2>/dev/null | awk '{print $3}'`" && \
-          LogInfo "Composer version ${ver}"
-      fi
+        composer)
+          ver="`composer -V 2>/dev/null | awk '{print $3}'`" && \
+            LogInfo "Composer version ${ver}"
+          ;;
+      esac
 
     done
   fi
