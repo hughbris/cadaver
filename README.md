@@ -112,6 +112,18 @@ This serves the site at http://127.0.0.1:666. The first test I usually perform i
 
 Cron and Grav's scheduler are enabled using the `GRAV_SCHEDULER` environment setting. Support for running `cron` in the service container using this variable [may be removed in future](docs/ENVIRONMENT.md#grav_scheduler).
 
+## AI Statement
+
+> [!INFO] For better or worse, I hope that you can tell that this was hand coded. It would be fair to ask _"so what?"_ though.
+
+I don't use, and have no plans to use Artificial Intelligence – or Super Duper Manbaby Intelligence – to create this. I just like figuring shit out on my own, especially when it works :\] _Stubborn, stupid, or both, your private judgement is outside my control._
+
+I've never received contributions, but won't reject AI contribs out of hand if they're disclosed. Please use your own words to correspond with me about this project, unless you struggle with expressing yourself in English. In those cases, it would be cool if you paste your original words in your native language too, so I can verify your intent with tools I trust.
+
+And I'm not writing a formatted markdown policy or directives file so the apparently clever models can follow along.
+
+Thank you for understanding.
+
 ## Credits
 
 I started this project trying to marry concepts and techniques found in [dsavell/docker-grav](https://github.com/dsavell/docker-grav) and [seffyroff/caddy-grav-alpine](https://github.com/seffyroff/caddy-grav-alpine).
