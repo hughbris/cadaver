@@ -1,3 +1,13 @@
+# v0.2.19
+## 2026-12-18
+
+1. [](#new)
+    * Add configurable sequence of stack versions to the startup logs (25f5517)
+    * AI statement to README (8bcc5ae)
+
+1. [](#improved)
+    * Use Composer bundled with Grav rather than pulling from docker image (193fb93)
+
 # v0.2.18
 ## 2026-12-08
 
