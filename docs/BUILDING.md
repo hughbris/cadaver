@@ -49,7 +49,8 @@ This is a simple shorthand to change the PHP image. Setting this will assume you
 $ docker build --build-arg php_ver=7.4 -t local/my-old-cadaver:php7.4 .
 ```
 
-> [!NOTE] This setting is ignored if you also pass the build argument `base_image`. Use that instead if you want to use a community image.
+> [!NOTE]
+> This setting is ignored if you also pass the build argument `base_image`. Use that instead if you want to use a community image.
 
 ### Alpine version
 
@@ -59,7 +60,8 @@ This allows you to set the base Alpine docker image version. If you don't set th
 $ docker build --build-arg alpine_ver=3.22 -t local/my-maverick-cadaver:php8.5.1 .
 ```
 
-> [!NOTE] This setting is ignored if you also pass the build argument `base_image`. Use that instead if you want to use a community image.
+> [!NOTE]
+> This setting is ignored if you also pass the build argument `base_image`. Use that instead if you want to use a community image.
 
 ### PHP base image
 
@@ -69,9 +71,11 @@ You can change the *PHP base image* using the build-time argument `base_image`, 
 $ docker build --build-arg base_image=php:7.4-fpm-bullseye -t local/my-special-cadaver:php7.4 .
 ```
 
-> [!IMPORTANT] Setting `base_image` overrides any `php_ver` or `alpine_ver` value you pass into your build.
+> [!IMPORTANT]
+> Setting `base_image` overrides any `php_ver` or `alpine_ver` value you pass into your build.
 
-> [!NOTE] The default `base_image` value is derived from the value of `php_ver`, which has a default value of _8.5_, and `alpine_ver` which is blank (providing the latest version). The default _8.5_ will effectively set `base_image` to _php:8.5-fpm-alpine_.
+> [!NOTE]
+> The default `base_image` value is derived from the value of `php_ver`, which has a default value of _8.5_, and `alpine_ver` which is blank (providing the latest version). The default _8.5_ will effectively set `base_image` to _php:8.5-fpm-alpine_.
 
 ### Grav release or branch
 
@@ -83,17 +87,20 @@ $ docker build --build-arg Grav_tag=2.2.45 -t local/my-niche-cadaver:grav2.2.45 
 
 The default is _main_, which (since December 2026) is the branch of the latest official Grav release.
 
-> [!WARNING] From December 2026, you **can't build legacy Grav version images before and including Grav `1.7.53.12`_(\*)_ and Grav `2.2.40` using `Grav_tag`**. That's because Grav's plugin and theme dependencies switched their default branches from `master` to `main` after those releases. In older releases, Grav's dependencies file references deleted `master` branches and is not pinned to release versions.
+> [!WARNING]
+> From December 2026, you **can't build legacy Grav version images before and including Grav `1.7.53.12`_(\*)_ and Grav `2.2.40` using `Grav_tag`**. That's because Grav's plugin and theme dependencies switched their default branches from `master` to `main` after those releases. In older releases, Grav's dependencies file references deleted `master` branches and is not pinned to release versions.
 
 > _(\* As of 2026-12-16, there is no official `1.7x` release after `1.7.53.12`, so you won't actually be able to build any `1.7x` release-based images. Set `Grav_tag` to `1.7` (a branch) if you need to do that in the interim.)_
 
 ### Composer arguments (DEPRECATED)
 
-> [!IMPORTANT] This was found to be unreliable (parsing) and will soon be replaced by `composer_install_options` and `grav_install_options`, which you can use now. For the time being, Cadaver custom builds will use continue to support this option in parallel with the newer, better, safer methods.
+> [!IMPORTANT]
+> This was found to be unreliable (parsing) and will soon be replaced by `composer_install_options` and `grav_install_options`, which you can use now. For the time being, Cadaver custom builds will use continue to support this option in parallel with the newer, better, safer methods.
 
 A major stage of Grav's installation runs PHP composer. You can pass custom composer flags (arguments) using the `composer_args` docker build parameter.
 
-> [!IMPORTANT] Since 2a73170, `composer_args` defaults to an empty string, but the replacement build options will result in the same options being passed to `composer` if you don't set them.
+> [!IMPORTANT]
+> Since 2a73170, `composer_args` defaults to an empty string, but the replacement build options will result in the same options being passed to `composer` if you don't set them.
 
 ~~By default `composer_args` is _--no-dev --optimize-autoloader_, which is suited for productions systems. Therefore the default composer command run by the build script is:~~
 
@@ -111,11 +118,13 @@ A major stage of Grav's installation runs PHP composer. You can pass custom comp
 
 ### Composer install options
 
-> [!INFO] This replaces the deprecated [`composer_args`](#composer-arguments-deprecated). **It uses a new delimited syntax** and its default value has the same effect on the image you build. See also the new [`grav_install_options`](#grav-install-options).
+> [!INFO]
+> This replaces the deprecated [`composer_args`](#composer-arguments-deprecated). **It uses a new delimited syntax** and its default value has the same effect on the image you build. See also the new [`grav_install_options`](#grav-install-options).
 
 By default, Grav's installer invokes Composer to build its `vendor` directory with the options `--no-dev -o`. Using this build argument, you can pass custom composer options to your Grav build. They will only run after Grav's installer and won't run at all if you don't set `composer_install_options`, whose default is empty. In most cases for production and staging builds, this is all you want.
 
-> [!NOTE] If you only want to add development composer dependencies, Grav's installer now has a shorthand option which will do this for you without needing to invoke `composer` a second time using `composer_install_options` ([since 2.2.34](https://github.com/getgrav/grav/blob/develop/CHANGELOG.md#v2234)). See [`grav_install_options`](#grav-install-options).
+> [!NOTE]
+> If you only want to add development composer dependencies, Grav's installer now has a shorthand option which will do this for you without needing to invoke `composer` a second time using `composer_install_options` ([since 2.2.34](https://github.com/getgrav/grav/blob/develop/CHANGELOG.md#v2234)). See [`grav_install_options`](#grav-install-options).
 
 Specify this build argument as a string of (short or long) [composer options](https://getcomposer.org/doc/03-cli.md#install--i) _separated by commas_.
 
@@ -131,7 +140,8 @@ Note that this will implicitly install development libraries, as `--dev` is a de
 
 Grav's installer comes with a few options you might want to pass, and you can do so with this build argument. In most cases for production and staging builds, the default Grav installer options will be all you need. This argument is empty by default.
 
-> [!TIP] The option you're most likely to find useful is `dev`, which is available for [Grav versions 2.2.34 and higher](https://github.com/getgrav/grav/blob/develop/CHANGELOG.md#v2234). This is a new `grav install` shorthand which removes `--no-dev` from Grav's `composer install` step. Use it to include development libraries so that you can **build standard development image versions**.
+> [!TIP]
+> The option you're most likely to find useful is `dev`, which is available for [Grav versions 2.2.34 and higher](https://github.com/getgrav/grav/blob/develop/CHANGELOG.md#v2234). This is a new `grav install` shorthand which removes `--no-dev` from Grav's `composer install` step. Use it to include development libraries so that you can **build standard development image versions**.
 
 Specify this build argument as a string of (short or long) [Grav install options](https://learn.getgrav.org/2/basics/installation#:~:text=bin%2Fgrav%20install) _separated by commas_.
 
@@ -157,7 +167,8 @@ $ docker build --build-arg php_ini=development -t local/my-playground-cadaver:de
 
 Using `extra_php_extensions`, you can provide a _space- or comma-separated_ list of PHP modules you want to install in your containers.
 
-> [!NOTE] Grav's recommended and required PHP modules will already be installed. So **with this option** you only need to list any _extra modules_ you want.
+> [!NOTE]
+> Grav's recommended and required PHP modules will already be installed. So **with this option** you only need to list any _extra modules_ you want.
 
 To find out which extensions are available and how to specify them:
 
@@ -170,7 +181,8 @@ FIXME: these were in PEI but don't seem to be in the new IPE docs @2026-12-22:
 * [search for extensions](https://mlocati.github.io/pecl-info/)
 -->
 
-> [!IMPORTANT] Since [Grav 2.2](https://getgrav.org/blog/grav-2-2-released#:~:text=New%20Settings&text=pages.frontmatter.native_yaml), Grav recommends the YAML PHP extension for better performance in combination with the new (opt-in) `system.pages.frontmatter.native_yaml` setting. This is now Cadaver's first and only _default extra_ PHP extension. This means that you should include `yaml` if you use this option to add more PHP extensions, or omit it if you want to explicitly exclude it.
+> [!IMPORTANT]
+> Since [Grav 2.2](https://getgrav.org/blog/grav-2-2-released#:~:text=New%20Settings&text=pages.frontmatter.native_yaml), Grav recommends the YAML PHP extension for better performance in combination with the new (opt-in) `system.pages.frontmatter.native_yaml` setting. This is now Cadaver's first and only _default extra_ PHP extension. This means that you should include `yaml` if you use this option to add more PHP extensions, or omit it if you want to explicitly exclude it.
 
 Example adding an extension (_using comma-separated syntax_):
 
