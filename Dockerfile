@@ -42,24 +42,48 @@ ENV ACME_AGREE="false"
 ENV COMPOSER_CACHE_DIR=/tmp/composer-cache
 
 RUN --mount=type=cache,target=/var/cache/apk \
-    ln -s /var/cache/apk /etc/apk/cache && \
-    apk add --update-cache tzdata autoconf openssl-dev g++ make pcre-dev icu-dev git && \
-    if [[ $network_clone_hack -ne 0 ]]; then \
-      apk add --update-cache yq; \
-    fi
+  ln -s /var/cache/apk /etc/apk/cache && \
+  apk add --update-cache \
+    autoconf \
+    g++ \
+    git \
+    icu-dev \
+    make \
+    openssl-dev \
+    pcre-dev \
+    tzdata \
+    && \
+  if [[ $network_clone_hack -ne 0 ]]; then \
+    apk add --update-cache yq; \
+  fi
 
 ADD  --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
 COPY --from=wizbii/caddy /caddy /usr/local/bin/caddy
 
 # Required extensions probably installed depending on base image
-RUN install-php-extensions curl ctype dom json libxml mbstring openssl session simplexml
+RUN install-php-extensions \
+  curl \
+  ctype \
+  dom \
+  json \
+  libxml \
+  mbstring \
+  openssl \
+  session \
+  simplexml
 # Recommended extensions probably installed depending on base image
-RUN install-php-extensions fileinfo pdo_sqlite
+RUN install-php-extensions \
+  fileinfo \
+  pdo_sqlite
 
 # Required extensions probably not installed depending on base image
-RUN install-php-extensions gd zip
+RUN install-php-extensions \
+  gd \
+  zip
 # Recommended extensions probably not installed depending on base image
-RUN install-php-extensions intl exif
+RUN install-php-extensions \
+  exif \
+  intl
 
 # Optional extensions, can be provided using extra_php_extensions build ARG
 # apcu, opcache (probably installed), yaml, xdebug
@@ -68,7 +92,10 @@ RUN install-php-extensions intl exif
 # install extra PHP modules provided in $extra_php_extensions
 RUN install-php-extensions $(echo $extra_php_extensions | tr "," " ")
 
-RUN apk del --purge autoconf g++ make
+RUN apk del --purge \
+  autoconf \
+  g++ \
+  make
 RUN ln -s "php.ini-${php_ini}" "$PHP_INI_DIR/php.ini"
 
 # Add a PHP www-user instead of nobody
