@@ -57,7 +57,7 @@ RUN --mount=type=cache,target=/var/cache/apk \
     apk add --update-cache yq; \
   fi
 
-ADD  --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
+ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/latest/download/install-php-extensions /usr/local/bin/
 COPY --from=wizbii/caddy /caddy /usr/local/bin/caddy
 
 # Required extensions probably installed depending on base image

@@ -161,11 +161,14 @@ Using `extra_php_extensions`, you can provide a _space- or comma-separated_ list
 
 To find out which extensions are available and how to specify them:
 
-* [supported extensions](https://github.com/mlocati/docker-php-extension-installer#supported-php-extensions)
+* [supported extensions](https://github.com/mlocati/install-php-extensions#supported-php-extensions)
+* [specifying versions](https://github.com/mlocati/install-php-extensions#specifying-the-versions)
+<!--
+FIXME: these were in PEI but don't seem to be in the new IPE docs @2026-12-22:
 * [supported versions](https://github.com/mlocati/docker-php-extension-installer/blob/master/data/supported-extensions)
-* [specifying versions](https://github.com/mlocati/docker-php-extension-installer#installing-specific-versions-of-an-extension)
 * [grabbing from source code](https://github.com/mlocati/docker-php-extension-installer#installing-an-extension-from-its-source-code)
 * [search for extensions](https://mlocati.github.io/pecl-info/)
+-->
 
 > [!IMPORTANT] Since [Grav 2.2](https://getgrav.org/blog/grav-2-2-released#:~:text=New%20Settings&text=pages.frontmatter.native_yaml), Grav recommends the YAML PHP extension for better performance in combination with the new (opt-in) `system.pages.frontmatter.native_yaml` setting. This is now Cadaver's first and only _default extra_ PHP extension. This means that you should include `yaml` if you use this option to add more PHP extensions, or omit it if you want to explicitly exclude it.
 
