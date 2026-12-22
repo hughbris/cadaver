@@ -148,7 +148,7 @@ RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   GRAV_INSTALL_OPTIONS="$(ConvertOptions ${grav_install_options})"
 
-  bin/grav install ${GRAV_INSTALL_OPTIONS}
+  bin/grav install ${GRAV_INSTALL_OPTIONS} || exit 1;
 
   # TODO: deprecate composer_args
   if [[ -n "${composer_args}${composer_install_options}" ]]; then
