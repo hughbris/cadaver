@@ -49,7 +49,7 @@ This is a simple shorthand to change the PHP image. Setting this will assume you
 $ docker build --build-arg php_ver=7.4 -t local/my-old-cadaver:php7.4 .
 ```
 
-> [!NOTE]
+> [!CAUTION]
 > This setting is ignored if you also pass the build argument `base_image`. Use that instead if you want to use a community image.
 
 ### Alpine version
@@ -60,7 +60,7 @@ This allows you to set the base Alpine docker image version. If you don't set th
 $ docker build --build-arg alpine_ver=3.22 -t local/my-maverick-cadaver:php8.5.1 .
 ```
 
-> [!NOTE]
+> [!CAUTION]
 > This setting is ignored if you also pass the build argument `base_image`. Use that instead if you want to use a community image.
 
 ### PHP base image
@@ -71,7 +71,7 @@ You can change the *PHP base image* using the build-time argument `base_image`, 
 $ docker build --build-arg base_image=php:7.4-fpm-bullseye -t local/my-special-cadaver:php7.4 .
 ```
 
-> [!IMPORTANT]
+> [!CAUTION]
 > Setting `base_image` overrides any `php_ver` or `alpine_ver` value you pass into your build.
 
 > [!NOTE]
@@ -99,7 +99,7 @@ The default is _main_, which (since December 2026) is the branch of the latest o
 
 A major stage of Grav's installation runs PHP composer. You can pass custom composer flags (arguments) using the `composer_args` docker build parameter.
 
-> [!IMPORTANT]
+> [!CAUTION]
 > Since 2a73170, `composer_args` defaults to an empty string, but the replacement build options will result in the same options being passed to `composer` if you don't set them.
 
 ~~By default `composer_args` is _--no-dev --optimize-autoloader_, which is suited for productions systems. Therefore the default composer command run by the build script is:~~
@@ -118,7 +118,7 @@ A major stage of Grav's installation runs PHP composer. You can pass custom comp
 
 ### Composer install options
 
-> [!INFO]
+> [!NOTE]
 > This replaces the deprecated [`composer_args`](#composer-arguments-deprecated). **It uses a new delimited syntax** and its default value has the same effect on the image you build. See also the new [`grav_install_options`](#grav-install-options).
 
 By default, Grav's installer invokes Composer to build its `vendor` directory with the options `--no-dev -o`. Using this build argument, you can pass custom composer options to your Grav build. They will only run after Grav's installer and won't run at all if you don't set `composer_install_options`, whose default is empty. In most cases for production and staging builds, this is all you want.
@@ -212,7 +212,7 @@ When enabled, the hack works as follows:
 
 The bug and its workaround are explained in more detail in [its issue](https://github.com/hughbris/cadaver/issues/36).
 
-> [!IMPORTANT]
+> [!CAUTION]
 > The bug adds significantly to build time because the initial failing `git clone` operation needs to time out.
 > An [earlier kludge](https://github.com/hughbris/cadaver/commit/3ca5d65a42c168fa8fccb6d4d34a475854685435) used a hardcoded set of `Dockerfile` `ADD` commands to perform the cloning. It was faster and error free (again, 🤷) but would not adapt to changes in Grav's core dependencies file, which happen occasionally, including for Grav 2.x. You could restore that hack in your own fork if you want to reclaim some doomscrolling time.
 

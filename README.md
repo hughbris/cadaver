@@ -114,7 +114,7 @@ Cron and Grav's scheduler are enabled using the `GRAV_SCHEDULER` environment set
 
 ## AI Statement
 
-> [!INFO]
+> [!NOTE]
 > For better or worse, I hope that you can tell that this was hand coded. It would be fair to ask _"so what?"_ though.
 
 I don't use, and have no plans to use Artificial Intelligence – or Super Duper Manbaby Intelligence – to create this. I just like figuring shit out on my own, especially when it works :\] _Stubborn, stupid, or both, your private judgement is outside my control._
