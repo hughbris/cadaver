@@ -133,7 +133,7 @@ RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   ConvertOptions() {
     local inopts="$1"
-    local outopt
+    local opt, prefix, outopt
 
     for opt in $(echo $inopts | tr "," " "); do
       if [[ ${#opt} -eq 1 ]]; then
