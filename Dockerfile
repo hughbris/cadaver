@@ -15,7 +15,6 @@ ARG \
 
 ARG php_ini=production
 ARG extra_php_extensions=yaml
-ARG network_clone_hack=42
 
 # redeclare in new scope ..
 ARG base_image
@@ -49,11 +48,7 @@ RUN apk add --no-cache \
     make \
     openssl-dev \
     pcre-dev \
-    tzdata \
-    && \
-  if [[ $network_clone_hack -ne 0 ]]; then \
-    apk add --no-cache yq; \
-  fi
+    tzdata
 
 ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/latest/download/install-php-extensions /usr/local/bin/
 COPY --from=wizbii/caddy /caddy /usr/local/bin/caddy
@@ -110,23 +105,6 @@ ADD --chown=www-user:www-user https://github.com/getgrav/grav.git#${Grav_tag} ./
 WORKDIR /var/www/grav-src
 USER www-user
 
-RUN <<EOT
-  if [[ $network_clone_hack -ne 0 ]]; then
-    for i in $(yq '.git.[] | path | .[-1]' < .dependencies); do
-      url=$(yq ".git.$i | .url" .dependencies).git
-      path=$(yq ".git.$i | .path" .dependencies)
-      branch=$(yq ".git.$i | .branch" .dependencies)
-      clone_cmd="git clone -b ${branch} -v --depth 1 -- ${url} ./${path}"
-
-      $clone_cmd
-      if [[ $? -ne 0 ]]; then
-        # github's just shy, try again bro ..
-        $clone_cmd
-      fi
-    done
-  fi
-EOT
-
 RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 
   ConvertOptions() {
@@ -157,10 +135,6 @@ RUN --mount=type=cache,target=$COMPOSER_CACHE_DIR,uid=$PUID,gid=$PGID <<EOT
 EOT
 
 USER root
-
-RUN if [[ $network_clone_hack -ne 0 ]]; then \
-      apk del --purge yq; \
-    fi
 
 EXPOSE 80 443 2015
 
