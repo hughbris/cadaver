@@ -41,9 +41,7 @@ ENV ACME_AGREE="false"
 
 ENV COMPOSER_CACHE_DIR=/tmp/composer-cache
 
-RUN --mount=type=cache,target=/var/cache/apk \
-  ln -s /var/cache/apk /etc/apk/cache && \
-  apk add --update-cache \
+RUN apk add --no-cache \
     autoconf \
     g++ \
     git \
@@ -54,7 +52,7 @@ RUN --mount=type=cache,target=/var/cache/apk \
     tzdata \
     && \
   if [[ $network_clone_hack -ne 0 ]]; then \
-    apk add --update-cache yq; \
+    apk add --no-cache yq; \
   fi
 
 ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/latest/download/install-php-extensions /usr/local/bin/
