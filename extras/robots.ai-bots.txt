@@ -1,7 +1,10 @@
 # This file will advise AI content scraping bots only not to index your site. It's discretionary but observed by major search engines, see https://en.wikipedia.org/wiki/Robots_exclusion_standard
-# Retrieved from https://github.com/ai-robots-txt/ai.robots.txt/raw/refs/heads/main/robots.txt on 2026-09-23
+# Retrieved from https://github.com/ai-robots-txt/ai.robots.txt/raw/refs/heads/main/robots.txt on 2026-12-24
+User-agent: __usage_ai-training
 User-agent: AddSearchBot
+User-agent: AgentDataBot
 User-agent: AgentTimes
+User-agent: AGI Agent
 User-agent: AI2Bot
 User-agent: AI2Bot-DeepResearchEval
 User-agent: Ai2Bot-Dolma
@@ -26,24 +29,31 @@ User-agent: Awario
 User-agent: AzureAI-SearchBot
 User-agent: bedrockbot
 User-agent: bigsur.ai
+User-agent: BixelBot
 User-agent: Bravebot
 User-agent: Brightbot
 User-agent: Brightbot 1.0
 User-agent: BuddyBot
 User-agent: Bytespider
+User-agent: CartAI Agentic Commerce
 User-agent: CCBot
 User-agent: Channel3Bot
 User-agent: ChatGLM-Spider
 User-agent: ChatGPT Agent
 User-agent: ChatGPT-User
+User-agent: ClarityBot
+User-agent: Claude-Agent
 User-agent: Claude-Code
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: Claude-Web
 User-agent: ClaudeBot
+User-agent: CledaraBot
 User-agent: Cloudflare-AutoRAG
+User-agent: CloudflareBrowserRenderingCrawler
 User-agent: CloudVertexBot
 User-agent: Code
+User-agent: Codex
 User-agent: cohere-ai
 User-agent: cohere-training-data-crawler
 User-agent: Cotoyogi
@@ -56,25 +66,32 @@ User-agent: DeepSeekBot
 User-agent: Devin
 User-agent: Diffbot
 User-agent: Diffbot-User
+User-agent: Dot
 User-agent: DoubaoBot
 User-agent: DuckAssistBot
 User-agent: Echobot Bot
 User-agent: EchoboxBot
+User-agent: ElevenlabsBot
+User-agent: ElevenlabsCrawler
 User-agent: ERNIEBot
 User-agent: ExaBot
 User-agent: ExaSearchBot
+User-agent: ExaUser
 User-agent: FacebookBot
 User-agent: facebookexternalhit
 User-agent: Factset_spyderbot
 User-agent: FirecrawlAgent
+User-agent: FreeSerpAIBot
 User-agent: FriendlyCrawler
 User-agent: GeistHaus-PageFetcher
 User-agent: Gemini-Deep-Research
+User-agent: GeneralRetrievalBot
 User-agent: Google-Agent
 User-agent: Google-CloudVertexBot
 User-agent: Google-Extended
 User-agent: Google-Firebase
 User-agent: Google-Gemini-CLI
+User-agent: Google-GeminiNotebook
 User-agent: Google-NotebookLM
 User-agent: GoogleAgent-Mariner
 User-agent: GoogleAgent-URLContext
@@ -82,7 +99,14 @@ User-agent: GoogleOther
 User-agent: GoogleOther-Image
 User-agent: GoogleOther-Video
 User-agent: GPTBot
+User-agent: Grok Bot
+User-agent: GrokAppAndroid
+User-agent: GrokBot
+User-agent: Haiku-SearchBot
+User-agent: HarkBot
+User-agent: HatchFeed
 User-agent: HenkBot
+User-agent: Hunyuan
 User-agent: iAskBot
 User-agent: iaskspider
 User-agent: iaskspider/2.0
@@ -90,9 +114,12 @@ User-agent: ICC-Crawler
 User-agent: ImagesiftBot
 User-agent: imageSpider
 User-agent: img2dataset
+User-agent: Instinct
 User-agent: ISSCyberRiskCrawler
 User-agent: kagi-fetcher
 User-agent: Kangaroo Bot
+User-agent: KeenableBot
+User-agent: Kimi-Agent
 User-agent: Kimi-SearchBot
 User-agent: Kimi-User
 User-agent: KimiBot
@@ -102,6 +129,7 @@ User-agent: laion-huggingface-processor
 User-agent: LAIONDownloader
 User-agent: LCC
 User-agent: Lightpanda
+User-agent: Liner-User
 User-agent: LinerBot
 User-agent: Linguee Bot
 User-agent: LinkupBot
@@ -111,13 +139,17 @@ User-agent: Meta-ExternalAgent
 User-agent: meta-externalfetcher
 User-agent: Meta-ExternalFetcher
 User-agent: meta-webindexer
+User-agent: MiniMaxAgent
 User-agent: MistralAI-Index
 User-agent: MistralAI-Training
 User-agent: MistralAI-User
 User-agent: MistralAI-User/1.0
+User-agent: MoonshotBot
 User-agent: Mozilla-Tabstack
+User-agent: Muse
 User-agent: MyCentralAIScraperBot
 User-agent: NagetBot
+User-agent: nbot
 User-agent: netEstate Imprint Crawler
 User-agent: newsai
 User-agent: NotebookLM
@@ -132,12 +164,14 @@ User-agent: Operator
 User-agent: PanguBot
 User-agent: Panscient
 User-agent: panscient.com
+User-agent: Payhawk Invoice Fetching Agent
 User-agent: Perplexity-User
 User-agent: PerplexityBot
 User-agent: PetalBot
 User-agent: PhindBot
 User-agent: Poggio-Citations
 User-agent: Poseidon Research Crawler
+User-agent: qodercli
 User-agent: QualifiedBot
 User-agent: Querit-SearchBot
 User-agent: QueritBot
@@ -146,13 +180,18 @@ User-agent: quillbot.com
 User-agent: QwenBot
 User-agent: Reflectionbot
 User-agent: SBIntuitionsBot
+User-agent: Scout
 User-agent: Scrapy
+User-agent: ScryBot
 User-agent: SemrushBot-OCOB
 User-agent: SemrushBot-SWA
 User-agent: Shap-User
 User-agent: ShapBot
 User-agent: Sidetrade indexer bot
+User-agent: Sofya-User
+User-agent: SofyaBot
 User-agent: Spider
+User-agent: SunriseTranscriptionReach
 User-agent: TavilyBot
 User-agent: Terra Cotta
 User-agent: TerraCotta
@@ -169,9 +208,11 @@ User-agent: Webzio-Extended
 User-agent: webzio-extended
 User-agent: wpbot
 User-agent: WRTNBot
+User-agent: xAI-Grok
 User-agent: YaK
 User-agent: YandexAdditional
 User-agent: YandexAdditionalBot
+User-agent: YiBot
 User-agent: YiyanBot
 User-agent: YouBot
 User-agent: ZanistaBot

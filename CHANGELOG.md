@@ -1,3 +1,16 @@
+# v0.2.20
+## 2026-12-28
+
+1. [](#improved)
+    * Code and docs cleanups (d8ecdcd; 01b87de; 475087c; cc9100e)
+    * Switch from [PECL-based PHP installer](https://github.com/mlocati/docker-php-extension-installer) to [PIE-based installer](https://github.com/mlocati/install-php-extensions) (ad4c4a9)
+    * Update `robots.ai-bots.txt` (551e8ce)
+    * Remove apk cache from image (f31a935)
+    * Remove `network_clone_hack` build argument ([#36](https://github.com/hughbris/cadaver/issues/36); 3447c53)
+
+1. [](#bugfix)
+    * Exit build on error return value in `grav install` (a4c98dc)
+
 # v0.2.19
 ## 2026-12-18
 
